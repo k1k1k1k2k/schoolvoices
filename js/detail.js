@@ -7,6 +7,7 @@ import { SCHOOLS } from './data.js';
 import { getParam, isEmpty, isArrayEmpty, formatScore, renderPlaceholder, renderBoolean, renderSources } from './utils.js';
 import { TabController } from './tabs.js';
 import { initMap } from './map.js';
+import { showRequestModal } from './requests.js';
 
 /** Tab 到 panel ID 和 rating key 的映射 */
 const TAB_MAP = {
@@ -116,7 +117,12 @@ function renderRatingTabs(school) {
     const ratings = ratingKeys.map(k => ({ key: k, data: school.ratings?.[k] })).filter(r => r.data);
 
     if (ratings.length === 0) {
-      panel.innerHTML = renderPlaceholder(meta.name);
+      panel.innerHTML = renderPlaceholder(meta.name) + `
+        <div style="text-align:center;margin-top:8px">
+          <button class="btn btn-outline btn-sm" onclick="window._sv_request_dim('${school.id}','${tabName}')">
+            ✏️ 我来补充
+          </button>
+        </div>`;
       continue;
     }
 

@@ -133,11 +133,15 @@ export function renderCardGrid(schools, container, query = '') {
   container.innerHTML = '';
 
   if (schools.length === 0) {
+    const searchTerm = query || '';
     container.innerHTML = `
       <div class="empty-state">
         <div class="empty-state-icon">🔍</div>
-        <p class="empty-state-title">未找到相关学校</p>
-        <p class="empty-state-hint">试试搜索：985、211、北京、工科、综合</p>
+        <p class="empty-state-title">未找到"${searchTerm}"</p>
+        <p class="empty-state-hint">该学校暂未收录</p>
+        <button class="btn btn-primary" style="margin-top:12px" onclick="window._sv_request_school('${searchTerm}')">
+          📢 点击催更
+        </button>
       </div>
     `;
     return;

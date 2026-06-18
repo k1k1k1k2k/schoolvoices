@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>催更管理 — 学长说</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .req-table { width:100%; border-collapse:collapse; background:var(--color-surface); border-radius:var(--radius-md); overflow:hidden; box-shadow:var(--shadow-sm); }
+    .req-table th, .req-table td { padding:10px 14px; border-bottom:1px solid var(--color-border); text-align:left; font-size:14px; }
+    .req-table th { background:var(--color-bg); font-weight:700; }
+    .req-table .rank { width:40px; text-align:center; color:var(--color-text-muted); }
+    .req-table .count { font-weight:700; color:var(--color-primary); }
+    .req-table .dim-tag { display:inline-block; padding:2px 8px; background:var(--color-bg); border-radius:var(--radius-full); font-size:11px; margin:2px; }
+    .top3 { background:#FEF3C7; }
+    .empty-req { text-align:center; padding:48px; color:var(--color-text-muted); }
+    .refresh-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+  </style>
+  <script type="module" src="js/requests.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="container">
+      <a href="index.html" style="font-size:14px;color:var(--color-text-muted)">← 返回首页</a>
+      <h1 class="page-logo" style="font-size:22px">📊 催更管理</h1>
+      <p class="page-subtitle">按催更次数排序 · 优先爬取热门学校</p>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:700px;padding-bottom:48px">
+    <div class="refresh-bar">
+      <span id="updateTime"></span>
+      <button class="btn btn-outline btn-sm" onclick="location.reload()">🔄 刷新</button>
+    </div>
+    <div id="requestTable"></div>
+  </main>
+
+  <script>
+    import { getTopRequests } from './js/requests.js';
+
+    function render() {
+      const data = getTopRequests();
+      const el = document.getElementById('requestTable');
+      document.getElementById('updateTime').textContent =
+        '共 ' + data.length + ' 所学校被催更';
+
+      if (data.length === 0) {
+        el.innerHTML = '<div class="empty-req"><div style="font-size:3rem;margin-bottom:12px">📭</div><p>暂无催更请求</p></div>';
+        return;
+      }
+
+      let html = '<table class="req-table"><thead><tr><th class="rank">#</th><th>学校</th><th>催更次数</th><th>关注维度</th></tr></thead><tbody>';
+      data.forEach((item, i) => {
+        const topClass = i < 3 ? ' top3' : '';
+        const dims = [...new Set(item.dimensions)].slice(0,5);
+        const dimsHTML = dims.length > 0
+          ? dims.map(d => `<span class="dim-tag">${d}</span>`).join('')
+          : '<span style="color:var(--color-text-muted);font-size:12px">全部</span>';
+        html += `<tr class="${topClass}">
+          <td class="rank">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i+1}</td>
+          <td><strong>${item.school}</strong></td>
+          <td class="count">${item.count}</td>
+          <td>${dimsHTML}</td>
+        </tr>`;
+      });
+      html += '</tbody></table>';
+      el.innerHTML = html;
+    }
+
+    render();
+  </script>
+</body>
+</html>
