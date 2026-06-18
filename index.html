@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="学长说 SchoolVoices — 真实的大学生活评价，食堂、宿舍、教学、考试、商圈交通，来自学长学姐的一手评价。">
+  <meta name="theme-color" content="#2563EB">
+  <title>学长说 SchoolVoices — 院校真实评价</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <link rel="preconnect" href="https://webapi.amap.com">
+
+  <script type="module" src="js/homepage.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="container">
+      <h1 class="page-logo">🎓 学长说</h1>
+      <p class="page-subtitle">真实学长评价 · 选校不再靠想象 · 完全免费</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="search-wrapper">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="搜索校名、省份、标签（如：985、北京、工科）"
+        aria-label="搜索院校"
+        autocomplete="off"
+      >
+    </div>
+
+    <div class="card-grid" id="cardGrid">
+      <!-- JS 动态渲染 -->
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">
+      <p>学长说 SchoolVoices · 评价来自全网公开数据 · 完全免费</p>
+    </div>
+  </footer>
+</body>
+</html>

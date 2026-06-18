@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="学长说 SchoolVoices — 院校详情">
+  <meta name="theme-color" content="#2563EB">
+  <title>院校详情 — 学长说 SchoolVoices</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/school-detail.css">
+
+  <script type="module" src="js/detail.js"></script>
+</head>
+<body>
+  <div id="detailRoot">
+    <div class="detail-container">
+      <nav class="back-nav">
+        <a href="index.html" class="back-link">← 返回院校列表</a>
+      </nav>
+    </div>
+
+    <div class="detail-container">
+      <header class="school-header">
+        <div class="school-header-top">
+          <h1 class="school-name" id="schoolName">加载中...</h1>
+          <div class="score-display" id="schoolOverallScore"></div>
+        </div>
+        <div class="card-tags" id="schoolTags"></div>
+      </header>
+    </div>
+
+    <div class="detail-container map-wrapper">
+      <div id="mapContainer" class="map-container">
+        <div class="map-placeholder">⏳ 地图加载中...</div>
+      </div>
+    </div>
+
+    <div class="detail-container" id="tabsContainer">
+      <nav class="tabs-nav" role="tablist" aria-label="评价维度">
+        <button class="tab-btn active" data-tab="basic" role="tab" aria-selected="true" aria-controls="panel-basic">📋 基本信息</button>
+        <button class="tab-btn" data-tab="canteen" role="tab" aria-selected="false" aria-controls="panel-canteen">🍽️ 食堂</button>
+        <button class="tab-btn" data-tab="dorm" role="tab" aria-selected="false" aria-controls="panel-dorm">🏠 宿舍</button>
+        <button class="tab-btn" data-tab="teaching" role="tab" aria-selected="false" aria-controls="panel-teaching">📚 教学</button>
+        <button class="tab-btn" data-tab="exam" role="tab" aria-selected="false" aria-controls="panel-exam">📝 考试制度</button>
+        <button class="tab-btn" data-tab="transport" role="tab" aria-selected="false" aria-controls="panel-transport">🚇 商圈交通</button>
+      </nav>
+
+      <div class="tab-panel" data-panel="basic" role="tabpanel" id="panel-basic">
+        <div class="info-card" id="infoCard"></div>
+      </div>
+      <div class="tab-panel" data-panel="canteen" role="tabpanel" id="panel-canteen" hidden>
+        <div class="info-card"><div class="placeholder-block"><div class="placeholder-icon">🍽️</div><p class="placeholder-text">加载中...</p></div></div>
+      </div>
+      <div class="tab-panel" data-panel="dorm" role="tabpanel" id="panel-dorm" hidden>
+        <div class="info-card"><div class="placeholder-block"><div class="placeholder-icon">🏠</div><p class="placeholder-text">加载中...</p></div></div>
+      </div>
+      <div class="tab-panel" data-panel="teaching" role="tabpanel" id="panel-teaching" hidden>
+        <div class="info-card"><div class="placeholder-block"><div class="placeholder-icon">📚</div><p class="placeholder-text">加载中...</p></div></div>
+      </div>
+      <div class="tab-panel" data-panel="exam" role="tabpanel" id="panel-exam" hidden>
+        <div class="info-card"><div class="placeholder-block"><div class="placeholder-icon">📝</div><p class="placeholder-text">加载中...</p></div></div>
+      </div>
+      <div class="tab-panel" data-panel="transport" role="tabpanel" id="panel-transport" hidden>
+        <div class="info-card"><div class="placeholder-block"><div class="placeholder-icon">🚇</div><p class="placeholder-text">加载中...</p></div></div>
+      </div>
+    </div>
+
+    <!-- ☕ 打赏区 -->
+    <div class="detail-container" style="margin-top:var(--space-xl)">
+      <div class="donate-card">
+        <h3 class="donate-title">☕ 觉得有用？</h3>
+        <p class="donate-desc">完全免费，数据来自全网公开评价。如果帮到你，欢迎打赏支持 ❤️</p>
+        <div class="donate-qr-row">
+          <div class="donate-qr-item">
+            <img src="{{WECHAT_QR}}" alt="微信收款码" class="donate-qr-img" onerror="this.style.display='none'">
+            <span class="donate-qr-label">微信</span>
+          </div>
+          <div class="donate-qr-item">
+            <img src="{{ALIPAY_QR}}" alt="支付宝收款码" class="donate-qr-img" onerror="this.style.display='none'">
+            <span class="donate-qr-label">支付宝</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <div class="container">
+        <p>学长说 SchoolVoices · 评价来自全网公开数据 · 完全免费</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
